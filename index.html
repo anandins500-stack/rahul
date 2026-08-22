@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrashantCreates 💕</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  min-height:100vh;
+  font-family:Arial,sans-serif;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4,#a18cd1,#fbc2eb);
+  background-size:400% 400%;
+  animation:bg 10s ease infinite;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.card{
+  width:90%;
+  max-width:420px;
+  padding:30px 20px;
+  border-radius:30px;
+  background:rgba(255,255,255,.25);
+  backdrop-filter:blur(12px);
+  box-shadow:0 15px 40px rgba(0,0,0,.2);
+  border:1px solid rgba(255,255,255,.5);
+}
+
+h1{
+  color:white;
+  font-size:30px;
+  margin-bottom:8px;
+  text-shadow:2px 2px 8px #d63384;
+}
+
+.subtitle{
+  color:white;
+  margin-bottom:20px;
+  font-size:15px;
+}
+
+.kitten{
+  font-size:100px;
+  animation:bounce 2s infinite;
+  margin:10px 0;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+
+.message{
+  display:none;
+  margin:20px 0;
+  color:white;
+  font-size:25px;
+  font-weight:bold;
+  line-height:1.4;
+  animation:pop .7s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(.5);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+button{
+  border:none;
+  padding:14px 25px;
+  border-radius:30px;
+  background:white;
+  color:#e83e8c;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+button:active{
+  transform:scale(.94);
+}
+
+.heart{
+  position:fixed;
+  bottom:-30px;
+  font-size:25px;
+  animation:float 6s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes float{
+  0%{
+    transform:translateY(0) rotate(0);
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+.footer{
+  margin-top:20px;
+  color:white;
+  font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <h1>PrashantCreates 💕</h1>
+
+  <div class="subtitle">
+    hello frinds mai gay hu  ✨
+  </div>
+
+  <div class="kitten">🐱</div>
+
+  <button onclick="showMessage()">
+    💌 Open My Message
+  </button>
+
+  <div id="message" class="message">
+   mujhe baddies chahiye milegi kya  💖✨
+  </div>
+
+  <div class="footer">
+    ap logo ka pyara gay prashant 🐾
+  </div>
+
+</div>
+
+<script>
+function showMessage(){
+
+  document.getElementById("message").style.display="block";
+
+  for(let i=0;i<20;i++){
+    createHeart();
+  }
+}
+
+function createHeart(){
+
+  const heart=document.createElement("div");
+
+  const emojis=["💖","💕","💗","💓","💞","✨","🌸"];
+
+  heart.className="heart";
+  heart.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(3+Math.random()*4)+"s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{
+    heart.remove();
+  },7000);
+}
+
+setInterval(createHeart,1200);
+</script>
+
+</body>
+</html>
